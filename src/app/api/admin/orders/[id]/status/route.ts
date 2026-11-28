@@ -5,9 +5,11 @@ import { auth } from "@/src/app/api/auth/[...nextauth]/option";
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
+
     await dbConnect();
     const session = await auth();
 
@@ -37,7 +39,7 @@ export async function PATCH(
     }
 
     const updatedOrder = await OrderModel.findByIdAndUpdate(
-      params.id,
+      id,
       { status },
       { new: true }
     );
