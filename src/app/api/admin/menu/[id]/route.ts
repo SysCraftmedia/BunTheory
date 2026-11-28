@@ -3,12 +3,13 @@ import dbConnect from "@/src/library/dbConnect";
 import MenuItemModel from "@/src/model/MenuItemModel";
 import { auth } from "../../../auth/[...nextauth]/option";
 
-
 export async function PUT(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
+
     await dbConnect();
     const session = await auth();
 
@@ -22,7 +23,7 @@ export async function PUT(
     const body = await request.json();
 
     const updatedItem = await MenuItemModel.findByIdAndUpdate(
-      params.id,
+      id,
       body,
       { new: true }
     );
@@ -48,12 +49,13 @@ export async function PUT(
   }
 }
 
-
 export async function DELETE(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
+
     await dbConnect();
     const session = await auth();
 
@@ -64,7 +66,7 @@ export async function DELETE(
       );
     }
 
-    const deletedItem = await MenuItemModel.findByIdAndDelete(params.id);
+    const deletedItem = await MenuItemModel.findByIdAndDelete(id);
 
     if (!deletedItem) {
       return NextResponse.json(
