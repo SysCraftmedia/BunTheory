@@ -114,7 +114,7 @@ export default function Section1() {
         <div className="flex-1 relative flex justify-center lg:justify-end">
           <div ref={rightRef} className="relative w-[300px] sm:w-[380px] md:w-[440px] h-[300px] sm:h-[380px] md:h-[440px]">
             <Image
-              src="/images/BURGER-THEORY/chicken-2-Photoroom.png"
+              src="/images/chicken-2-Photoroom.png"
               alt="Premium Burger"
               fill
               className="object-contain drop-shadow-2xl"
